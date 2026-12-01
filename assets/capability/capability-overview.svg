@@ -1,19 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 492" width="880" height="492" role="img" aria-label="Electronics and hardware engineering at the centre, connected to embedded systems, test and validation, systems integration, AI and intelligent sensing, DSP and signal processing, and RF and communications"><style>
   .bg      { fill: #ffffff; }
-  .rule    { stroke: #e4e8ec; stroke-width: 1; }
   .link    { stroke: #c9d1d9; stroke-width: 1.5; }
   .orbit   { fill: none; stroke: #eef1f4; stroke-width: 1; }
   .halo    { fill: none; stroke: #dbe6f7; stroke-width: 1.5; }
   .node    { fill: #ffffff; stroke: #cfd7df; stroke-width: 1.5; }
-  .title   { fill: #10151b; font-weight: 700; }
   .dom     { fill: #10151b; font-weight: 600; }
-  .repo    { fill: #7a848f; }
-  .grp     { fill: #7a848f; font-weight: 700; letter-spacing: 1.1px; }
-  .lvl     { fill: #1f5fbf; font-weight: 700; }
-  .lvl0    { fill: #9aa4af; font-weight: 700; }
   .foot    { fill: #7a848f; }
-  .seg-on  { fill: #1f5fbf; }
-  .seg-off { fill: #e6eaee; }
   .dot-on  { fill: #1f5fbf; }
   .dot-off { fill: #dde3e9; }
   .hubtext { fill: #ffffff; font-weight: 700; }
@@ -22,20 +14,12 @@
 
   @media (prefers-color-scheme: dark) {
     .bg      { fill: #0d1117; }
-    .rule    { stroke: #222a34; }
     .link    { stroke: #39424e; }
     .orbit   { stroke: #1b222b; }
     .halo    { stroke: #23364f; }
     .node    { fill: #11171f; stroke: #313b47; }
-    .title   { fill: #e8edf3; }
     .dom     { fill: #e8edf3; }
-    .repo    { fill: #7d8894; }
-    .grp     { fill: #7d8894; }
-    .lvl     { fill: #6ea8fe; }
-    .lvl0    { fill: #6b7681; }
     .foot    { fill: #7d8894; }
-    .seg-on  { fill: #3b82f6; }
-    .seg-off { fill: #222a34; }
     .dot-on  { fill: #3b82f6; }
     .dot-off { fill: #262f3a; }
     .hub     { fill: #1b4fa8; }

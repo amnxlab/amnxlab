@@ -231,17 +231,8 @@ Each level is tied to a public repository you can open and read.
   </tr>
   <tr>
     <td valign="middle"><strong>Detail</strong></td>
-    <td valign="middle"><a href="assets/capability/capability-map-detailed.svg">All ten domains</a> &nbsp;|&nbsp; <a href="docs/capability-evidence.md">Evidence report</a></td>
+    <td valign="middle"><a href="docs/capability-evidence.md">Evidence report</a></td>
   </tr>
-</table>
-
-<strong>Next Milestones</strong>
-
-<table>
-  <tr><td align="center" width="40">1</td><td width="430">Fabricate and bring up a board from an existing design</td></tr>
-  <tr><td align="center">2</td><td>Board acceptance test with instrument captures</td></tr>
-  <tr><td align="center">3</td><td>Measure the 4-bit DAC transfer curve and linearity</td></tr>
-  <tr><td align="center">4</td><td>Antenna design, fabrication and VNA measurement</td></tr>
 </table>
 
 <sub>Updated 1 December 2026 | Reviewed every six months</sub>
