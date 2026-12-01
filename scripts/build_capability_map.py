@@ -69,25 +69,25 @@ GROUPS: list[tuple[str, list[tuple[str, int, str, str]]]] = [
             (
                 "Electronics & PCB Design",
                 2,
-                "4-layer control board taken to a complete fabrication package. Nothing fabricated or brought up yet.",
+                "4-layer board, full fabrication package — never fabricated",
                 "Void-SmartBot · RFID-ShiftMate",
             ),
             (
                 "Electronics Test & Validation",
                 1,
-                "Bench procedure and one debugged brownout documented. No instrument-captured measurement data.",
+                "Bench procedure + one debugged brownout — no instrument data",
                 "RFID-ShiftMate · Atlas-Drone",
             ),
             (
                 "Analog & Digital Electronics",
                 2,
-                "Power MUX, TVS/fuse protection, H-bridge drive, R-2R DAC. Designed and driven, never measured.",
+                "Power MUX, TVS/fuse, H-bridge, R-2R DAC — never measured",
                 "Void-SmartBot · 4-Bit-DAC-Driver · ArmAssemblyBasics",
             ),
             (
                 "Embedded Systems & Firmware",
                 3,
-                "ESP32 appliance with RTOS-guarded state and power-loss-safe storage, plus 15 bare-metal STM32 drivers.",
+                "ESP32 appliance + 15 bare-metal STM32 drivers — untimed",
                 "RFID-ShiftMate · RFID-ShiftMate-2 · Embedded-Drivers",
             ),
         ],
@@ -98,13 +98,13 @@ GROUPS: list[tuple[str, list[tuple[str, int, str, str]]]] = [
             (
                 "RF Engineering & Communications",
                 2,
-                "Working optical link: Manchester/OOK, CRC-8, adaptive thresholding. No VNA or bench RF measurements.",
+                "Working optical link, CST post-processing — no VNA data",
                 "Optical-Wireless-Communication-System · Antenna-Plotting-Toolkit",
             ),
             (
                 "Radar & Signal Processing",
                 2,
-                "Full FMCW chain in simulation: chirp, dechirp, range FFT, range-Doppler. Fusion designed, not built.",
+                "Full FMCW chain in simulation — fusion designed, not built",
                 "FMCW-Radar-MATLAB-Pipeline · Radar-Fusion-Research",
             ),
         ],
@@ -115,19 +115,19 @@ GROUPS: list[tuple[str, list[tuple[str, int, str, str]]]] = [
             (
                 "Systems Integration & HW/SW Co-Design",
                 3,
-                "Firmware, on-device web app and a separate portal joined by an explicit, versioned HTTP contract.",
+                "Firmware ↔ portal over a versioned contract — untested end to end",
                 "RFID-ShiftMate · RFID-ShiftMate-2 + AI-Portal",
             ),
             (
                 "AI & Computer Vision",
                 3,
-                "Detection, re-ID and tracking in a system that ran for weeks on real cameras. No accuracy benchmark.",
+                "Ran for weeks on real cameras — no accuracy benchmark",
                 "Employee-Monitoring-System · OBSBOT-Tiny2-Monitor",
             ),
             (
                 "Engineering Software & Automation",
                 4,
-                "Protocol variants implemented, swept and verified against baselines, with validation write-ups.",
+                "Swept, instrumented, verified against baselines",
                 "NS3-Research · AODV-FreeSpace-Research · Block-Search · Atlas-Drone",
             ),
         ],
@@ -138,7 +138,7 @@ GROUPS: list[tuple[str, list[tuple[str, int, str, str]]]] = [
             (
                 "Electrical Systems & Protection Engineering",
                 1,
-                "Published evidence is tooling over switchgear documents only. No studies, coordination or calcs.",
+                "Tooling over switchgear documents — no studies or calcs",
                 "SwitchScope · Block-Search-AutoCAD-Library",
             ),
         ],
@@ -149,17 +149,19 @@ GROUPS: list[tuple[str, list[tuple[str, int, str, str]]]] = [
 # Minimal overview map
 # --------------------------------------------------------------------------
 
-HUB = "Electronics & Hardware Engineering"
-HUB_SUB = "primary professional direction"
+HUB_LINES = ["ELECTRONICS", "& HARDWARE"]
+HUB_SUB = "ENGINEERING"
 
+# Satellites, clockwise from the top. Labels are broken into short lines so the
+# diagram reads as a diagram: no sentences, no repository names, no prose.
+# (lines, level)
 OVERVIEW = [
-    # (label, level, x, y)  — x,y is the node centre
-    ("Embedded Systems", 3, 175, 92),
-    ("Test & Validation", 1, 765, 92),
-    ("RF & Communications", 2, 128, 225),
-    ("Systems Integration", 3, 812, 225),
-    ("DSP & Signal Processing", 2, 175, 358),
-    ("AI & Intelligent Sensing", 3, 765, 358),
+    (["Embedded", "Systems"], 3),
+    (["Test &", "Validation"], 1),
+    (["Systems", "Integration"], 3),
+    (["AI &", "Intelligent", "Sensing"], 3),
+    (["DSP & Signal", "Processing"], 2),
+    (["RF &", "Communications"], 2),
 ]
 
 # --------------------------------------------------------------------------
@@ -172,6 +174,11 @@ STYLE = """
   .card   { fill: #ffffff; stroke: #d8dee4; stroke-width: 1; }
   .rule   { stroke: #e4e8ec; stroke-width: 1; }
   .link   { stroke: #c4ccd4; stroke-width: 1.5; }
+  .orbit  { fill: none; stroke: #eceff2; stroke-width: 1; }
+  .halo   { fill: none; stroke: #dbe6f7; stroke-width: 1.5; }
+  .node   { fill: #ffffff; stroke: #cfd7df; stroke-width: 1.5; }
+  .dot-on  { fill: #1f5fbf; }
+  .dot-off { fill: #dde3e9; }
   .title  { fill: #10151b; font-weight: 700; }
   .sub    { fill: #5b6672; }
   .dom    { fill: #10151b; font-weight: 600; }
@@ -192,6 +199,11 @@ STYLE = """
     .card   { fill: #11171f; stroke: #2a323c; }
     .rule   { stroke: #222a34; }
     .link   { stroke: #39424e; }
+    .orbit  { stroke: #1b222b; }
+    .halo   { stroke: #23364f; }
+    .node   { fill: #11171f; stroke: #313b47; }
+    .dot-on  { fill: #3b82f6; }
+    .dot-off { fill: #262f3a; }
     .title  { fill: #e8edf3; }
     .sub    { fill: #93a0ae; }
     .dom    { fill: #e8edf3; }
@@ -309,43 +321,57 @@ def build_detailed() -> str:
 # --------------------------------------------------------------------------
 
 def build_overview() -> str:
-    W, H = 940, 470
-    hub_cx, hub_cy, hub_w, hub_h = 470, 225, 300, 92
-    node_w, node_h = 232, 58
+    """Hub and satellites. Graphics carry the meaning; text is labels only."""
+    import math
+
+    W, H = 880, 492
+    cx, cy = 440, 224          # hub centre
+    rx, ry = 330, 162          # satellite orbit
+    hub_r, node_r = 88, 56
+    dot_r, dot_gap = 3.4, 11
 
     p: list[str] = []
 
-    p.append(text(W / 2, 36, "Electronics-centred, systems-capable", "title", 19, anchor="middle"))
-    p.append(text(W / 2, 56, "One primary discipline, with supporting evidence in the disciplines needed to build complete systems.", "sub", 12, anchor="middle"))
+    # --- orbit guide + connectors (drawn first, circles cover the inner ends)
+    p.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" class="orbit"/>')
+    nodes = []
+    for i, (lines, level) in enumerate(OVERVIEW):
+        a = math.radians(-90 + 60 * i)
+        x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
+        nodes.append((x, y, lines, level))
+        p.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" class="link"/>')
 
-    # connectors, drawn first so nodes sit on top
-    for _, _, x, y in OVERVIEW:
-        p.append(f'<line x1="{hub_cx}" y1="{hub_cy}" x2="{x}" y2="{y}" class="link"/>')
+    # --- hub
+    p.append(f'<circle cx="{cx}" cy="{cy}" r="{hub_r + 9}" class="halo"/>')
+    p.append(f'<circle cx="{cx}" cy="{cy}" r="{hub_r}" class="hub"/>')
+    for j, line in enumerate(HUB_LINES):
+        p.append(text(cx, cy - 10 + j * 22, line, "hubtext", 18, anchor="middle"))
+    p.append(text(cx, cy + 34, HUB_SUB, "hubsub", 11, anchor="middle"))
 
-    # hub
-    p.append(
-        f'<rect x="{hub_cx - hub_w / 2}" y="{hub_cy - hub_h / 2}" width="{hub_w}" height="{hub_h}" rx="10" class="hub"/>'
-    )
-    p.append(text(hub_cx, hub_cy - 8, "Electronics & Hardware", "hubtext", 17, anchor="middle"))
-    p.append(text(hub_cx, hub_cy + 14, "Engineering", "hubtext", 17, anchor="middle"))
-    p.append(text(hub_cx, hub_cy + 33, HUB_SUB, "hubsub", 11, anchor="middle"))
+    # --- satellites
+    for x, y, lines, level in nodes:
+        p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{node_r}" class="node"/>')
+        top = y - (len(lines) - 1) * 7.5 - 6
+        for j, line in enumerate(lines):
+            p.append(text(x, top + j * 15, line, "dom", 12.5, anchor="middle"))
+        dy = y + (18 if len(lines) == 2 else 26)
+        x0 = x - (4 * dot_gap) / 2
+        for k in range(5):
+            cls = "dot-on" if k < level else "dot-off"
+            p.append(f'<circle cx="{x0 + k * dot_gap:.1f}" cy="{dy:.1f}" r="{dot_r}" class="{cls}"/>')
 
-    # spokes
-    for label, level, x, y in OVERVIEW:
-        p.append(
-            f'<rect x="{x - node_w / 2}" y="{y - node_h / 2}" width="{node_w}" height="{node_h}" rx="8" class="card"/>'
-        )
-        p.append(text(x, y - 2, label, "dom", 13.5, anchor="middle"))
-        p.append(text(x, y + 16, f"evidence {LEVELS[level][0]} · {LEVELS[level][1]}", "repo", 10.5, anchor="middle", family=MONO))
-
-    p.append(f'<line x1="40" y1="{H - 46}" x2="{W - 40}" y2="{H - 46}" class="rule"/>')
-    p.append(text(40, H - 26, "L0–L5 indicate the maturity of published evidence, not certified skill.", "foot", 11))
-    p.append(text(W - 40, H - 26, f"Last updated {LAST_UPDATED}", "foot", 11, anchor="end"))
+    # --- one-line key
+    ky = H - 26
+    kx = cx - 96
+    for k in range(5):
+        p.append(f'<circle cx="{kx + k * dot_gap}" cy="{ky - 4}" r="{dot_r}" class="{"dot-on" if k < 3 else "dot-off"}"/>')
+    p.append(text(kx + 4 * dot_gap + 14, ky, "evidence maturity L0–L5", "foot", 11.5))
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
         f'role="img" aria-label="Electronics and hardware engineering at the centre, connected to embedded systems, '
-        f'RF and communications, DSP, AI sensing, test and validation, and systems integration">'
+        f'test and validation, systems integration, AI and intelligent sensing, DSP and signal processing, '
+        f'and RF and communications">'
         f"<style>{STYLE}</style>"
         f'<rect width="{W}" height="{H}" class="bg"/>' + "".join(p) + "</svg>"
     )

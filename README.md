@@ -42,31 +42,6 @@
 
 ---
 
-## Engineering Capability Map
-
-<div align="center">
-  <img src="assets/capability/capability-overview.svg" alt="Electronics and hardware engineering at the centre, connected to embedded systems, RF and communications, DSP, AI and intelligent sensing, test and validation, and systems integration" width="100%"/>
-</div>
-
-Electronics and hardware engineering is my primary direction. The surrounding disciplines are what I use to carry a system from schematic to working product — and each level below is tied to a public repository you can open and inspect.
-
-**How to read it** — `L0` not assessed · `L1` fundamentals · `L2` built it and it works · `L3` integrated into a larger system · `L4` measured and verified against requirements · `L5` repeated validated ownership.
-
-These are **evidence maturity levels, not certified skill ratings**. Simulation is not counted as hardware validation, and a proposed architecture is not counted as an implemented system. Where evidence is thin, the map says so.
-
-📐 **[Detailed capability map](assets/capability/capability-map-detailed.svg)** &nbsp;·&nbsp; 📄 **[Evidence report](docs/capability-evidence.md)** — per-domain evidence, limitations, and what each level requires to advance.
-
-**Current development priorities**
-
-1. **Fabricate and bring up a board** from one of my existing PCB designs, and publish the bring-up record.
-2. **Board acceptance testing** — rails under load, current draw, thermal rise — with instrument captures and pass/fail criteria.
-3. **Instrument the ShiftMate firmware** — scan-to-feedback latency, power-cut cycling, current per mode, stack headroom.
-4. **Design, build and measure an antenna** — CST model through to a VNA sweep against simulated S₁₁.
-
-<sub>Reassessed every six months · Last updated 1 December 2026 · Next review June 2027</sub>
-
----
-
 ## 🏆 Badges
 
 <div align="center">
@@ -227,6 +202,24 @@ These are **evidence maturity levels, not certified skill ratings**. Simulation 
 </div>
 
 -->
+
+## Engineering Capability Map
+
+<div align="center">
+  <img src="assets/capability/capability-overview.svg" alt="Electronics and hardware engineering at the centre, connected to embedded systems, test and validation, systems integration, AI and intelligent sensing, DSP and signal processing, and RF and communications" width="88%"/>
+</div>
+
+Electronics and hardware is my primary direction; the surrounding disciplines are what let me carry a system from schematic to working product. Each level is tied to a public repository you can open and inspect.
+
+`L0` not assessed · `L1` fundamentals · `L2` built and working · `L3` integrated into a system · `L4` measured and verified · `L5` repeated validated ownership
+
+These are **evidence maturity levels, not skill ratings**. Simulation is not counted as hardware validation, and a proposed architecture is not counted as an implemented system. Where evidence is thin, the map says so.
+
+📐 **[Detailed map](assets/capability/capability-map-detailed.svg)** — all ten domains &nbsp;·&nbsp; 📄 **[Evidence report](docs/capability-evidence.md)** — evidence, limitations and advancement criteria
+
+**Current priorities** — ① fabricate and bring up one of my board designs ② board acceptance testing with instrument captures ③ instrument the ShiftMate firmware for latency, current and stack headroom ④ design, build and VNA-measure an antenna against simulated S₁₁
+
+<sub>Reassessed every six months · Last updated 1 December 2026 · Next review June 2027</sub>
 
 ---
 
