@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" height="470" role="img" aria-label="Electronics and hardware engineering at the centre, connected to embedded systems, RF and communications, DSP, AI sensing, test and validation, and systems integration"><style>
+  .bg     { fill: #ffffff; }
+  .panel  { fill: #f6f8fa; stroke: #d8dee4; stroke-width: 1; }
+  .card   { fill: #ffffff; stroke: #d8dee4; stroke-width: 1; }
+  .rule   { stroke: #e4e8ec; stroke-width: 1; }
+  .link   { stroke: #c4ccd4; stroke-width: 1.5; }
+  .title  { fill: #10151b; font-weight: 700; }
+  .sub    { fill: #5b6672; }
+  .dom    { fill: #10151b; font-weight: 600; }
+  .ev     { fill: #4a545f; }
+  .repo   { fill: #7a848f; }
+  .grp    { fill: #7a848f; font-weight: 700; letter-spacing: 1.2px; }
+  .lvl    { fill: #1f5fbf; font-weight: 700; }
+  .seg-on  { fill: #1f5fbf; }
+  .seg-off { fill: #e6eaee; }
+  .hub     { fill: #1f5fbf; }
+  .hubtext { fill: #ffffff; font-weight: 700; }
+  .hubsub  { fill: #cfe0fa; }
+  .foot   { fill: #7a848f; }
+
+  @media (prefers-color-scheme: dark) {
+    .bg     { fill: #0d1117; }
+    .panel  { fill: #141b24; stroke: #2a323c; }
+    .card   { fill: #11171f; stroke: #2a323c; }
+    .rule   { stroke: #222a34; }
+    .link   { stroke: #39424e; }
+    .title  { fill: #e8edf3; }
+    .sub    { fill: #93a0ae; }
+    .dom    { fill: #e8edf3; }
+    .ev     { fill: #aab5c0; }
+    .repo   { fill: #7d8894; }
+    .grp    { fill: #7d8894; }
+    .lvl    { fill: #6ea8fe; }
+    .seg-on  { fill: #3b82f6; }
+    .seg-off { fill: #222a34; }
+    .hub     { fill: #1b4fa8; }
+    .hubtext { fill: #ffffff; }
+    .hubsub  { fill: #bcd4f7; }
+    .foot   { fill: #7d8894; }
+  }
+</style><rect width="940" height="470" class="bg"/><text x="470.0" y="36" class="title" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="19" text-anchor="middle">Electronics-centred, systems-capable</text><text x="470.0" y="56" class="sub" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">One primary discipline, with supporting evidence in the disciplines needed to build complete systems.</text><line x1="470" y1="225" x2="175" y2="92" class="link"/><line x1="470" y1="225" x2="765" y2="92" class="link"/><line x1="470" y1="225" x2="128" y2="225" class="link"/><line x1="470" y1="225" x2="812" y2="225" class="link"/><line x1="470" y1="225" x2="175" y2="358" class="link"/><line x1="470" y1="225" x2="765" y2="358" class="link"/><rect x="320.0" y="179.0" width="300" height="92" rx="10" class="hub"/><text x="470" y="217" class="hubtext" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle">Electronics &amp; Hardware</text><text x="470" y="239" class="hubtext" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17" text-anchor="middle">Engineering</text><text x="470" y="258" class="hubsub" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle">primary professional direction</text><rect x="59.0" y="63.0" width="232" height="58" rx="8" class="card"/><text x="175" y="90" class="dom" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" text-anchor="middle">Embedded Systems</text><text x="175" y="108" class="repo" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" text-anchor="middle">evidence L3 · Integration</text><rect x="649.0" y="63.0" width="232" height="58" rx="8" class="card"/><text x="765" y="90" class="dom" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" text-anchor="middle">Test &amp; Validation</text><text x="765" y="108" class="repo" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" text-anchor="middle">evidence L1 · Fundamentals</text><rect x="12.0" y="196.0" width="232" height="58" rx="8" class="card"/><text x="128" y="223" class="dom" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" text-anchor="middle">RF &amp; Communications</text><text x="128" y="241" class="repo" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" text-anchor="middle">evidence L2 · Implementation</text><rect x="696.0" y="196.0" width="232" height="58" rx="8" class="card"/><text x="812" y="223" class="dom" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" text-anchor="middle">Systems Integration</text><text x="812" y="241" class="repo" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" text-anchor="middle">evidence L3 · Integration</text><rect x="59.0" y="329.0" width="232" height="58" rx="8" class="card"/><text x="175" y="356" class="dom" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" text-anchor="middle">DSP &amp; Signal Processing</text><text x="175" y="374" class="repo" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" text-anchor="middle">evidence L2 · Implementation</text><rect x="649.0" y="329.0" width="232" height="58" rx="8" class="card"/><text x="765" y="356" class="dom" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" text-anchor="middle">AI &amp; Intelligent Sensing</text><text x="765" y="374" class="repo" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" text-anchor="middle">evidence L3 · Integration</text><line x1="40" y1="424" x2="900" y2="424" class="rule"/><text x="40" y="444" class="foot" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" text-anchor="start">L0–L5 indicate the maturity of published evidence, not certified skill.</text><text x="900" y="444" class="foot" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">Last updated 1 December 2026</text></svg>
