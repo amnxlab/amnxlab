@@ -3,268 +3,197 @@
 **Assessed:** 1 December 2026 | **Next review:** June 2027
 **Scope:** 41 public repositories under [github.com/amnxlab](https://github.com/amnxlab)
 
-Levels describe the maturity of published evidence, not skill ratings.
-
 ---
 
-## Scale
+## How this works
 
-| Level | Meaning |
-|---|---|
-| L0 | Not assessed. No public artifact to review |
-| L1 | Fundamentals. Theory and basic exercises |
-| L2 | Built and working. Independently implemented |
-| L3 | Works inside a system. Integrated with other subsystems |
-| L4 | Measured and verified against a stated requirement |
-| L5 | L4 repeated across several substantial projects |
+A domain sits at the highest level whose milestone is met, and every milestone below it.
+The level is not a judgement. It is whatever is ticked.
 
-## Rules used
+| Level | Stage | Milestone reached |
+|---|---|---|
+| 0 | Not assessed | No public artifact |
+| 1 | Foundation | Fundamentals worked through and published |
+| 2 | Designer | A complete, reviewable design exists |
+| 3 | Builder | A working implementation exists |
+| 4 | Integrator | It runs inside a complete system |
+| 5 | Validator | Measured and verified against stated requirements |
+| 6 | Practitioner | That full cycle repeated across 3+ projects and maintained |
+| 7 | Specialist | Depth beyond own work: adopted, published, or taught |
 
-1. A level moves on a published artifact, not on a course, a job title, or an interest.
-2. Code volume is not a level. L4 needs measurement against a stated requirement.
-3. Simulation is not hardware validation.
-4. A planned architecture is not an implemented system.
-5. Forks with no commits from this account are not evidence.
-6. Professional experience with no public artifact is marked L0, not a low level.
+**Rules**
+
+1. A milestone is ticked by an artifact anyone can open and check, not by a course, a job title, or an interest.
+2. Levels do not skip. A later milestone does not count while an earlier one is open.
+3. Simulation does not tick a hardware milestone.
+4. A level can go down if a repository is archived or found to overstate itself.
+
+**Levels 5 to 7 are empty everywhere.** Nothing has been measured against a requirement yet, so nothing passes the Validator gate. That is the real state of the profile and the reason the milestones below are ordered the way they are.
 
 ---
 
 ## Summary
 
-| Domain | Level | What the evidence shows | What is missing |
+| Domain | Stage | Level | Next milestone |
 |---|---|---|---|
-| Embedded Systems & Firmware | **L3** | Complete ESP32 appliance, 15 bare-metal STM32 drivers | Timing, current and stack measurements |
-| Systems Integration & HW/SW | **L3** | Firmware and portal joined by a versioned API contract | End to end integration testing |
-| AI & Computer Vision | **L3** | Detection and tracking running for weeks on real cameras | Accuracy and latency figures |
-| Engineering Software & Automation | **L3** | Research frameworks and desktop tools in working use | Acceptance criteria, CI, reproducible results |
-| Electronics & PCB Design | **L2** | 4-layer board with full fabrication package | Fabrication and bring-up |
-| Analog & Digital Electronics | **L2** | Power MUX, protection, H-bridge, R-2R DAC in real designs | Measured curves, ripple, thermal data |
-| Electronics Test & Validation | **L2** | Bench procedure, in-firmware diagnostics, measured drone data | Instrument captures and a test report |
-| Radar & Signal Processing | **L2** | Full FMCW chain, chirp to range-Doppler | Real data, detection metrics, fusion build |
-| RF Engineering & Communications | **L2** | Working optical link, CST post-processing toolkit | Own antenna design, VNA measurements |
-| Electrical Systems & Protection | **L0** | Not assessed from repositories. See note in §10 | Published engineering study |
-
-Four domains at L3, five at L2, one not assessed.
-
-**Nothing reaches L4 yet.** The work builds complete, integrated systems. What is not published anywhere is measurement: no oscilloscope, VNA, power analyser or thermal data in any repository. That single gap is what the milestones in §12 target.
+| Embedded Systems & Firmware | Integrator | **4/7** | Measure timing, current and memory against requirements |
+| Systems Integration & HW/SW | Integrator | **4/7** | Measure the interface and exercise failure modes |
+| AI & Computer Vision | Integrator | **4/7** | Report precision, recall, FAR/FRR and latency |
+| Engineering Software & Automation | Integrator | **4/7** | Define acceptance criteria and verify against them |
+| Electronics Test & Validation | Builder | **3/7** | Run a test procedure and record the results |
+| Analog & Digital Electronics | Builder | **3/7** | Put a designed analog block into a working product |
+| Radar & Signal Processing | Builder | **3/7** | Run the chain on captured data |
+| RF Engineering & Communications | Builder | **3/7** | Design an antenna, or make the link carry real traffic |
+| Electronics & PCB Design | Designer | **2/7** | Fabricate, assemble and power up a board |
+| Electrical Systems & Protection | Not assessed | **0/7** | Publish one engineering study |
 
 ---
 
-## 1. Embedded Systems & Firmware (L3)
+## 1. Embedded Systems & Firmware (Integrator, 4/7)
 
-**Repos:** RFID-ShiftMate, RFID-ShiftMate-2, Embedded-Drivers, 4-Bit-DAC-Driver, ArmAssemblyBasics
-
-**Shows**
-- Complete ESP32 appliance, about 160 KB of C++ across 11 modules, running as a real device.
-- FreeRTOS mutex and critical-section protection of LittleFS and enrolment state shared between the main loop and an async web server.
-- Atomic write pattern (temp, promote to backup, rename) so the filesystem survives power loss mid-write.
-- Custom 4 MB partition table, OTA deliberately omitted with the reason recorded.
-- ShiftMate-2: layered rewrite with W5500 SPI Ethernet over LWIP, HTTPS with a pinned CA, toolchain pinned to an exact arduino-esp32 3.x release because core 2.x has no SPI-Ethernet support and TLS on this part only works over LWIP sockets.
-- 15 bare-metal STM32F4 drivers written from the reference manual, consistent MCAL layering.
-- ARMv7-M assembly: keypad driver, 7-segment driver, water sensor with piezo.
-
-**Not shown**
-- No firmware tests, no CI, no static analysis.
-- No timing, interrupt latency, stack usage, or current per mode.
-- ShiftMate-2 firmware has not been run on hardware yet (stated in its own README).
-- Embedded-Drivers does not build as published (see §11).
-
-**To reach L4:** measure the ShiftMate firmware. Scan to feedback latency, web response under load, power-cut cycling against the atomic-write claim, current per mode, worst-case stack. State each against a requirement.
+| | Milestone | Evidence |
+|---|---|---|
+| ✅ | **1 Foundation.** Register-level MCU programming, not library calls | 15 bare-metal STM32F4 drivers written from the reference manual (`Embedded-Drivers`). ARMv7-M assembly course with keypad, 7-segment and water-sensor projects (`ArmAssemblyBasics`) |
+| ✅ | **2 Designer.** Firmware architecture documented before implementation | MCAL layering (`interface` / `config` / `private` / `program`) across every driver. `RFID-ShiftMate-2` architecture, feasibility and project-plan docs |
+| ✅ | **3 Builder.** Firmware running on real hardware and doing its job | `RFID-ShiftMate` v1 on ESP32-WROOM-32. 4-bit DAC driver on NUCLEO-F411RE |
+| ✅ | **4 Integrator.** Running as a complete product: peripherals, storage, UI, network, with concurrency and power-loss handling | SPI RFID, I2C OLED, DS3231 RTC, LittleFS with atomic temp-promote-rename writes, async web server beside the main loop, FreeRTOS mutex and critical sections on shared state, custom 4 MB partition table |
+| ⬜ | **5 Validator.** Timing, current and memory measured against stated requirements | **Next.** Scan-to-feedback latency, web response under load, power-cut cycling against the atomic-write claim, current per mode, worst-case stack |
+| ⬜ | **6 Practitioner.** 3+ firmware projects validated and maintained with releases | `RFID-ShiftMate-2` has never run on hardware. `Embedded-Drivers` does not build as published (§12) |
+| ⬜ | **7 Specialist.** Firmware adopted by others, published, or taught | |
 
 ---
 
-## 2. Systems Integration & HW/SW Co-Design (L3)
+## 2. Systems Integration & HW/SW Co-Design (Integrator, 4/7)
 
-**Repos:** RFID-ShiftMate-2 + AI-Portal, RFID-ShiftMate, Employee-Monitoring-System, Atlas-Drone
-
-**Shows**
-- Two-repository split joined by a versioned HTTP contract (api-specification.md v2.0), with the reasoning written down: the terminal is deliberately stateless, the portal is the single authoritative record, a tap is never shown as recorded until the portal commits it.
-- Per-device API keys issued once and stored hashed. CA pinned on the device.
-- Feasibility assessment, project plan, network and DNS design, and an honest phase status table.
-- ShiftMate v1 integrates SPI RFID, I2C display, RTC, local storage, a self-hosted browser admin app and a REST API, with the concurrency contract documented.
-- Atlas-Drone closes a hardware to model loop: thrust stand, bifilar pendulum and geometry measurements become a Simulink parameter set.
-
-**Not shown**
-- tests/integration is empty. No hardware-in-the-loop, no contract test against the portal API.
-- Portal outage behaviour is designed but never exercised.
-- No timing budget across the interface.
-
-**To reach L4:** run the terminal against the live portal, measure tap to response time, deliberately fail the network and the portal, and record observed against specified behaviour.
+| | Milestone | Evidence |
+|---|---|---|
+| ✅ | **1 Foundation.** Interface and protocol concepts applied | Documented pin maps, bus assignments and concurrency contracts across both ShiftMate repos |
+| ✅ | **2 Designer.** An interface contract written before either side is built | `api-specification.md` v2.0. Terminal deliberately stateless, portal authoritative, a tap never shown as recorded until the portal commits. Feasibility assessment, network and DNS design |
+| ✅ | **3 Builder.** Both sides implemented | `RFID-ShiftMate-2` firmware and `AI-Portal` web application, built and released separately |
+| ✅ | **4 Integrator.** An integrated system running end to end | `RFID-ShiftMate` v1: firmware, self-hosted browser admin app, REST API, local storage and RTC working together. `Atlas-Drone`: thrust stand and bifilar pendulum measurements to a Simulink parameter set |
+| ⬜ | **5 Validator.** Interface timing measured, failure modes exercised | **Next.** Tap to portal round trip, deliberate network and portal failure against specified behaviour. `tests/integration/` is currently empty |
+| ⬜ | **6 Practitioner.** 3+ integrated systems in service | |
+| ⬜ | **7 Specialist.** Architecture adopted or published | |
 
 ---
 
-## 3. AI & Computer Vision (L3)
+## 3. AI & Computer Vision (Integrator, 4/7)
 
-**Repos:** Employee-Monitoring-System, OBSBOT-Tiny2-Intelligent-Security-Monitor
-
-**Shows**
-- Face embeddings, ByteTrack multi-object tracking, and a 22.5 KB global ID binder that reconciles transient track IDs with known identities across re-entries. That is the hard part of the problem and it is solved explicitly.
-- Attendance state machine with grace periods, event logger, PTZ camera control, shift schedule reader, Discord reporting, watchdog process.
-- About 150 KB of real operating logs across six IDs, ISO weeks W09 to W13 of 2026. Sustained operation on live camera hardware, not a demo.
-- Versioned docs including architecture, data flow, module reference and known issues.
-- YOLOv8 event-driven recorder with cooldown logic and periodic snapshots as camera-dropout insurance.
-
-**Not shown**
-- No precision, recall, FAR or FRR. No benchmark set, no confusion matrix.
-- No FPS, latency or GPU utilisation figures.
-- Stock weights, no training or fine-tuning.
-- Desktop GPU only, no embedded deployment.
-
-**To reach L4:** label a held-out slice of the existing logs and report precision, recall, FAR/FRR and end-to-end latency against a requirement. The data already exists.
+| | Milestone | Evidence |
+|---|---|---|
+| ✅ | **1 Foundation.** Detection, tracking and embedding concepts applied correctly | YOLOv8 detection, ByteTrack tracking, face embedding registration |
+| ✅ | **2 Designer.** Pipeline architecture and data flow documented | `docs/v0.1`: architecture, data flow, module reference, configuration, known issues |
+| ✅ | **3 Builder.** Pipeline running on live video | Both `Employee-Monitoring-System` and `OBSBOT-Tiny2-Monitor` run against real cameras |
+| ✅ | **4 Integrator.** Running inside a complete system over sustained operation | 22.5 KB global ID binder reconciling track IDs with identities across re-entries, attendance state machine with grace periods, PTZ control, shift schedule reader, Discord reporting, watchdog. About 150 KB of operating logs across 6 IDs, ISO weeks W09 to W13 of 2026 |
+| ⬜ | **5 Validator.** Precision, recall, FAR/FRR and latency measured | **Next.** The ground truth already exists in those logs. Label a held-out slice and report |
+| ⬜ | **6 Practitioner.** 3+ systems in service, models tuned on own data | Stock weights only, no training or fine-tuning |
+| ⬜ | **7 Specialist.** Model, dataset or method published | |
 
 ---
 
-## 4. Engineering Software & Automation (L3)
+## 4. Engineering Software & Automation (Integrator, 4/7)
 
-**Repos:** NS3-Research, AODV-FreeSpace-Research, Block-Search-AutoCAD-Library, Atlas-Drone, Antenna-Plotting-Toolkit
-
-**Shows**
-- 11 routing protocols implemented or extended in AquaSim-NG C++, each with its forwarding threshold formula stated, plus automated parameter sweeping and a results dashboard.
-- G-AODV variant compared against AODV, DSDV and DSR baselines, with 8 validation scripts, an energy-model investigation and a TX-power verification write-up.
-- Block-Search: SQLite FTS5 indexing with fuzzy matching over DWG/DXF libraries, ODA converter integration, preview rendering, packaged build. Solves a real daily engineering problem.
-- Atlas-Drone: 9 unit tests, least-squares fits with R² gating, report generation.
-
-**Not shown**
-- Verification is against models and baselines, never against a stated requirement or acceptance criterion. That is the reason this stays at L3 and not L4.
-- No CI, no measured coverage, no tagged releases, no packaging to an index.
-- Results published as CSVs and a dashboard, no seed control or confidence intervals.
-
-**To reach L4:** state acceptance criteria for one framework and verify against them, with reproducible runs.
+| | Milestone | Evidence |
+|---|---|---|
+| ✅ | **1 Foundation.** Sound engineering use of the language and libraries | SQLite FTS5, RapidFuzz, PyQt, C++ simulation models, MATLAB App Designer |
+| ✅ | **2 Designer.** Method documented before implementation | PDR calculation methodology. Forwarding threshold formula stated for each of 11 protocols |
+| ✅ | **3 Builder.** Tools working | `Block-Search`: DWG/DXF indexing with ODA converter integration, preview rendering, packaged build. 11 routing protocols implemented or extended in AquaSim-NG |
+| ✅ | **4 Integrator.** Producing results in a real workflow | Automated parameter sweeping, results dashboard, comparative CSVs against AODV/DSDV/DSR baselines, 8 validation scripts, energy-model investigation, TX-power verification |
+| ⬜ | **5 Validator.** Verified against stated acceptance criteria, reproducible | **Next.** Verification is currently against baselines, not against a stated criterion. No seed control, no confidence intervals, no CI |
+| ⬜ | **6 Practitioner.** 3+ tools maintained with tagged releases and packaging | |
+| ⬜ | **7 Specialist.** Adopted outside own projects | `aminx-vldr` is MIT licensed but small, with no external users |
 
 ---
 
-## 5. Electronics & PCB Design (L2)
+## 5. Electronics Test & Validation (Builder, 3/7)
 
-**Repos:** Void-SmartBot, RFID-ShiftMate
-
-**Shows**
-- Void-SmartBot: 130 x 133 mm **4-layer** control board designed in KiCad, with the real design output in the repo, not just images. Schematic (326 KB), layout (4.1 MB), 8 Gerber layers including both inner coppers, 6 drill files covering through and layer-pair spans, job file and CSV BOM. A complete, manufacturable package.
-- Deliberate stack-up: internal ground reference and power planes, stitching vias called out for EMI, defined mechanical footprint.
-- Non-trivial circuit content: dual-battery input with automatic power MUX switchover, TVS and SMD fuse protection, L298N H-bridge drive with flyback diodes, 4 quadrature encoder inputs, per-rail diagnostic LEDs.
-- RFID-ShiftMate: second carrier board for the ESP32, MFRC522, SSD1306 and DS3231 stack, with a pre-fabrication checklist.
-
-**Not shown**
-- No board has been fabricated. Every image is a CAD render, not a photograph.
-- RFID-ShiftMate publishes images only. No schematic source, layout source, Gerbers or BOM.
-- No DRC report, stack-up or impedance definition, thermal analysis, or design review record.
-- No high-speed or RF layout.
-
-**To reach L3:** fabricate and assemble one board, bring it up, and publish the record: photographs, power-on sequence, what failed, what was reworked.
-
-**To reach L4:** add measured results against requirements. Rail voltage and ripple under motor load, current draw, fuse and TVS behaviour, thermal rise on the H-bridge at rated current.
+| | Milestone | Evidence |
+|---|---|---|
+| ✅ | **1 Foundation.** Measurement and instrument fundamentals documented | Oscilloscope verification method prescribed for the DAC output. Symptom, cause, action troubleshooting guides |
+| ✅ | **2 Designer.** A written test procedure with defined steps | `RFID-ShiftMate` bench validation sequence before deployment: wiring, decoupling, bench flash, AP broadcast, scan test, RTC sync. Pre-fabrication checklist covering DRC/ERC, Gerber, drill and assembly outputs |
+| ✅ | **3 Builder.** Test tooling built and working | RFID diagnostic endpoint and scanner test mode shipped inside the firmware and exposed in the admin UI. `Atlas-Drone` ingests real thrust-stand data, fits T=bω² and Q=dω², reports R² and warns below 0.95, plus a bifilar pendulum inertia routine and 9 unit tests |
+| ⬜ | **4 Integrator.** Procedure run as part of a project with results recorded | **Next.** The procedure exists. No executed run with recorded results is published |
+| ⬜ | **5 Validator.** Instrument captures against stated pass/fail limits | No scope, logic analyser, power analyser, VNA or thermal data in any of the 41 repositories |
+| ⬜ | **6 Practitioner.** An acceptance test every build must pass, across 3+ projects | `RFID-ShiftMate-2` test directories contain only `.gitkeep` |
+| ⬜ | **7 Specialist.** Test method reused by others | |
 
 ---
 
-## 6. Analog & Digital Electronics (L2)
+## 6. Analog & Digital Electronics (Builder, 3/7)
 
-**Repos:** Void-SmartBot, 4-Bit-DAC-Driver, RFID-ShiftMate, ArmAssemblyBasics
-
-**Shows**
-- Power and protection designed into a real board: dual-source MUX with auto switchover, TVS for over-voltage, SMD fuse for over-current, H-bridge with flyback diodes, three rails each with a diagnostic indicator.
-- Data conversion: GPIO-driven 4-bit resistor ladder DAC on PB12 to PB15 with configurable VREF and step clamping.
-- Power integrity: 220 µF bulk plus 100 nF HF decoupling specified with a justification derived from observed brownout behaviour, not copied from a reference design.
-- Digital interfacing at register level: 7-segment multiplexing, matrix keypad scanning, sensor to piezo alarm logic.
-
-**Not shown**
-- Nothing measured. No DAC transfer curve, INL/DNL, settling time, rail ripple, transient response or thermal data.
-- No SPICE or mixed-signal simulation published.
-- No signal integrity work.
-- No discrete analog block designed from requirements (amplifier, filter, reference, sensor front end).
-
-**To reach L3:** design an analog front end to a requirement, for example a transimpedance amplifier for the optical link or current sense for the SmartBot, simulate it, and put it on a board.
-
-**To reach L4:** measure the 4-bit DAC. Transfer curve, INL/DNL, settling time against ideal, captures published beside the driver.
+| | Milestone | Evidence |
+|---|---|---|
+| ✅ | **1 Foundation.** Number systems, logic, bus and circuit fundamentals | `ArmAssemblyBasics` modules 1 to 8: ALU and data path, number systems, bus systems, bitwise logic, memory and addressing |
+| ✅ | **2 Designer.** Analog and power blocks designed with justified values | Dual-source power MUX with auto switchover, TVS for over-voltage, SMD fuse for over-current, H-bridge with flyback diodes, three rails with diagnostic indicators. 220 µF and 100 nF decoupling sized from observed brownout behaviour rather than copied |
+| ✅ | **3 Builder.** A circuit built and operating | 4-bit R-2R ladder DAC on PB12 to PB15 with configurable VREF and step clamping, running on NUCLEO-F411RE. 7-segment multiplexing, matrix keypad scanning and a water-sensor alarm with piezo, all at register level |
+| ⬜ | **4 Integrator.** An analog or digital block operating inside a larger product | **Next.** The DAC is standalone. The SmartBot analog front end has never been built |
+| ⬜ | **5 Validator.** Transfer curve, INL/DNL, settling, ripple and thermal measured against spec | No SPICE or mixed-signal simulation published either, despite the Altium mixed-signal accreditation |
+| ⬜ | **6 Practitioner.** 3+ analog designs through build and measurement | No amplifier, filter, reference or sensor front end designed from requirements |
+| ⬜ | **7 Specialist.** Circuit design reused or published | |
 
 ---
 
-## 7. Electronics Test & Validation (L2)
+## 7. Radar & Signal Processing (Builder, 3/7)
 
-**Repos:** RFID-ShiftMate, Atlas-Drone
-
-**Shows**
-- Test instrumentation built into a product: an RFID diagnostic endpoint and a scanner test mode shipped in the firmware and exposed in the admin UI.
-- A bench validation procedure run before deployment: wiring check, decoupling check, bench flash, AP broadcast check, scan test, RTC sync.
-- A real debugging result written up as a design rule: Wi-Fi TX bursts browning out the OLED and RFID reader, fixed with specified bulk and HF decoupling.
-- Troubleshooting guide structured as symptom, cause, action.
-- Atlas-Drone processes real measured data: thrust-stand CSV ingestion, least-squares fit of T = bω² and Q = dω², R² reported with a warning below 0.95, bifilar pendulum inertia measurement, 9 unit tests.
-
-**Not shown**
-- No instrument data published anywhere in 41 repositories. No scope captures, logic analyser traces, power analyser logs, VNA sweeps or thermal images.
-- No test plan, no requirement to test traceability, no pass/fail criteria, no measurement uncertainty.
-- ShiftMate-2 test directories exist but contain only .gitkeep.
-- Atlas-Drone's measurement work is propulsion and inertia, not electronics.
-
-**To reach L3:** make a bring-up and acceptance test part of a project's workflow, with every board build required to pass it.
-
-**To reach L4:** publish one measurement exercise end to end: instrument, procedure, raw captures, pass/fail against stated limits.
+| | Milestone | Evidence |
+|---|---|---|
+| ✅ | **1 Foundation.** Radar equation, FFT, sampling and resolution relationships | `FMCW_Params.m` centralises parameters and derives chirp slope and expected beat frequency, so the set is physically self-consistent |
+| ✅ | **2 Designer.** Signal chain designed and documented | 7 modular stages with the role of each stated. Explicit scoping note that the work is simulation-driven and holds no proprietary data |
+| ✅ | **3 Builder.** Chain implemented and producing correct results | Chirp train generation, free-space two-way propagation with RCS and AWGN, dechirp mixing with up-chirps identified by instantaneous phase slope, Hann-windowed range FFT with peak pick, 2D FFT range-Doppler map. Estimated range printed against true range |
+| ⬜ | **4 Integrator.** Chain running on captured data or inside a larger system | **Next.** All simulation. `Radar-Fusion-Research` is Phase 0 of 6: the fusion, calibration and evaluation directories are README stubs |
+| ⬜ | **5 Validator.** Range resolution verified against c/2B, Pd/Pfa over Monte Carlo runs | No CFAR implementation, no ROC curves |
+| ⬜ | **6 Practitioner.** 3+ validated DSP projects | |
+| ⬜ | **7 Specialist.** Method published | Two real modelling corrections exist already: a redundant Jacobsen interpolator removed, and AWGN moved ahead of the LNA gain so thermal noise amplifies correctly |
 
 ---
 
-## 8. Radar & Signal Processing (L2)
+## 8. RF Engineering & Communications (Builder, 3/7)
 
-**Repos:** FMCW-Radar-MATLAB-Pipeline, Radar-Fusion-Research
+| | Milestone | Evidence |
+|---|---|---|
+| ✅ | **1 Foundation.** Modulation, line coding, framing, S-parameters and VSWR | `TECHNICAL_REFERENCE.md` covers OOK against Manchester with the self-clocking and DC-balance reasoning. `Antenna-Plotting-Toolkit` parses CST far-field, S-parameter and VSWR exports |
+| ✅ | **2 Designer.** A link designed and documented | Framing (0xAA / 0x55), CRC-8 with the polynomial stated, adaptive thresholding that samples the noise floor at init, timing specification |
+| ✅ | **3 Builder.** Link working on hardware | Two-node optical link with both OOK and Manchester coding, separate bring-up sketch for the lasers, troubleshooting that reasons correctly about receiver saturation, clock drift and photodiode rise time |
+| ⬜ | **4 Integrator.** Link carrying data for a system that uses it, or an antenna of your own designed and simulated | **Next.** The toolkit contains no antenna. It post-processes simulation output, it does not produce it |
+| ⬜ | **5 Validator.** BER against range and ambient light, VNA S11 against simulated | Default bit duration is 250 ms. FEC and full duplex are unticked on the roadmap |
+| ⬜ | **6 Practitioner.** 3+ measured RF or link projects | GNU Radio, HFSS, ADS and Antenna Magus appear on the profile but in no repository |
+| ⬜ | **7 Specialist.** Design or method published | |
 
-**Shows**
-- Complete FMCW chain in 7 modular scripts, the most iterated repository in the account at 67 commits.
-- Centralised parameters with derived chirp slope and expected beat frequency, so the parameter set is physically self-consistent.
-- Chirp train generation, free-space two-way propagation with RCS, receive gain and controlled AWGN.
-- Dechirp mixing against the conjugate transmit, reshaped to fast-time by slow-time, up-chirps identified by instantaneous phase slope.
-- Hann-windowed range FFT with peak pick and conversion via R = c·f_b / (2µ). 2D FFT range-Doppler map with physical axes.
-- Explicit scoping statement that the repo is simulation-driven and holds no proprietary data.
-- Radar-Fusion-Research: two FMCW models (5.8 and 24 GHz) and two real modelling corrections, including moving AWGN ahead of the LNA gain so thermal noise is amplified correctly. That is an RF chain insight, not a code tidy-up.
-
-**Not shown**
-- All simulation. No IQ captures, no hardware, no field data.
-- Radar-Fusion-Research is Phase 0 of 6. The fusion, calibration and evaluation directories are README stubs. It must not be presented as a working multi-band radar.
-- No Pd/Pfa, no ROC curves, no CFAR implementation, no range resolution verified against c/2B.
-- The FMCW README points to a figures/ directory and a signal chain explainer that do not exist.
-
-**To reach L3:** drive the pipeline from captured data off a low-cost radar module, or finish enough of the fusion chain that two bands produce one range estimate end to end.
-
-**To reach L4:** verify measured range resolution against c/2B and produce Pd/Pfa curves over Monte Carlo runs with fluctuating RCS.
+**Split worth noting.** The communications half is at Builder: line coding, framing, error detection and adaptive receive all work on hardware. The RF-specific half (antennas, propagation, matching) is only at Designer, because no antenna of your own exists. The domain level follows the stronger half, and this note keeps that honest.
 
 ---
 
-## 9. RF Engineering & Communications (L2)
+## 9. Electronics & PCB Design (Designer, 2/7)
 
-**Repos:** Optical-Wireless-Communication-System, Antenna-Plotting-Toolkit
-
-**Shows**
-- A physical-layer link implemented and working on real hardware between two nodes: OOK and Manchester line coding with the self-clocking and DC-balance reasoning written out, 0xAA/0x55 framing, CRC-8 with the polynomial stated, and adaptive thresholding that samples the noise floor at init and sets the decision level relative to it.
-- A separate bring-up sketch for the lasers, and troubleshooting that reasons correctly about receiver saturation, clock drift and photodiode rise time.
-- Antenna-Plotting-Toolkit: four CLI tools parsing CST far-field, S-parameter and VSWR exports into IEEE-style figures, with automatic VSWR minimum detection, beamwidth indicators, sample data and tests.
-
-**Not shown**
-- No measured RF data. No VNA sweeps, no spectrum captures, no measured patterns, no match measurements.
-- The antenna toolkit contains no antenna. It post-processes simulation output, it does not produce it.
-- The optical link is uncharacterised: default 250 ms bit duration, no BER against range or ambient light, no link budget. FEC and full duplex are unticked on its roadmap.
-- GNU Radio, HFSS, ADS and Antenna Magus appear on the profile but in no repository.
-
-**Note on the split:** the communications side (line coding, framing, error detection, adaptive receive) is the stronger half. The RF-specific side is simulation post-processing only. The level reflects both.
-
-**To reach L3:** design an antenna in CST or HFSS, publish the model and the design study, and plot it with your own toolkit.
-
-**To reach L4:** measure it. VNA S11 against simulated, or a BER curve for the optical link against range and ambient light.
+| | Milestone | Evidence |
+|---|---|---|
+| ✅ | **1 Foundation.** Schematic capture, component selection, footprints, libraries | Two complete boards drawn. Altium Education and OrCAD accreditations as training, not as evidence |
+| ✅ | **2 Designer.** A complete multilayer design with a full fabrication package | `Void-SmartBot`: 130 x 133 mm **4-layer** board in KiCad. Schematic 326 KB, layout 4.1 MB, 8 Gerber layers including both inner coppers, 6 drill files covering through and layer-pair spans, job file, CSV BOM. Internal ground and power planes, stitching vias called out for EMI, Arduino Mega compatible footprint |
+| ⬜ | **3 Builder.** Board fabricated, assembled and powered up | **Next.** No board has been built. Every image in both repos is a CAD render, not a photograph |
+| ⬜ | **4 Integrator.** Board running inside the system it was designed for | |
+| ⬜ | **5 Validator.** Rails and ripple under load, current, fuse and TVS behaviour, thermal rise measured against requirements | No DRC report, stack-up or impedance definition, thermal analysis or design review record published |
+| ⬜ | **6 Practitioner.** 3+ boards through fabricate, bring-up and measure, with revisions documented | `RFID-ShiftMate` publishes board images only: no schematic source, layout source, Gerbers or BOM |
+| ⬜ | **7 Specialist.** Design reused by others or published as a reference | |
 
 ---
 
-## 10. Electrical Systems & Protection Engineering (L0, not assessed)
+## 10. Electrical Systems & Protection Engineering (Not assessed, 0/7)
 
-**Repos with adjacent content:** SwitchScope, Block-Search-AutoCAD-Library
+| | Milestone | Evidence |
+|---|---|---|
+| ⬜ | **1 Foundation.** A published artifact showing fundamentals | **Next.** Nothing in the repositories qualifies |
+| ⬜ | **2 Designer.** A single-line diagram with fault level calculation and coordination curves, standards and assumptions stated | |
+| ⬜ | 3 to 7 | |
 
-This domain is **not assessed**, because there is no public engineering artifact to assess. That is a statement about the repositories, not about the capability.
+**Why 0 and not 1.** Professional work in power systems and medium-voltage switchgear is real experience, and it belongs on a CV where it can be described properly. This map only reads repositories. Scoring that experience as "Foundation" would understate it, and scoring it higher would break rule 1. Zero keeps the two separate, which is the honest option.
 
-**Why it is L0 and not L1.** Professional work in power systems and medium-voltage switchgear is real experience, and it belongs on a CV and on LinkedIn where it can be described properly. This map scores published, inspectable artifacts only. Scoring that experience as "L1 fundamentals" would misrepresent it, and scoring it higher would break the rule that levels follow artifacts. L0 keeps the two separate, which is the honest option.
-
-**What the adjacent repos do show:** SwitchScope is a retrieval assistant over MV switchgear specifications, BOMs, drawings and quotes with citation verification, which demonstrates fluent working knowledge of what that documentation contains and how engineers query it. Block-Search indexes DWG/DXF libraries for electrical drawing reuse. Both are software built for the domain, not engineering within it.
-
-**To reach L2:** publish one self-contained study using synthetic or non-confidential data. A single-line diagram with a fault level calculation and a protection coordination curve, with the standard and assumptions stated.
+**Adjacent repos, for context.** `SwitchScope` is a retrieval assistant over MV switchgear specifications, BOMs, drawings and quotes with citation verification, which shows fluent working knowledge of that documentation. `Block-Search` indexes DWG/DXF libraries for electrical drawing reuse. Both are software built for the domain, not engineering within it.
 
 ---
 
 ## 11. Repository status
 
-### Active (pushed in the last six months)
+### Active, pushed in the last six months
 
 | Repo | State |
 |---|---|
@@ -292,7 +221,7 @@ ArmAssemblyBasics, OBSBOT-Tiny2-Intelligent-Security-Monitor, 4-Bit-DAC-Driver, 
 ### Forks, excluded
 
 sentinel-uhf-radar, VENDETTAFC, Pi.MX8, easyeda2kicad.py, pyaedt-toolkits-antenna.
-Zero commits from this account in each, so none of them count as evidence.
+Zero commits from this account in each, so none tick any milestone.
 
 ### Legacy, not representative
 
@@ -307,7 +236,7 @@ Breadth-First-Search-Algorithm, Hospital-Database, University-Database, ClearRAM
 |---|---|---|---|
 | 1 | Embedded-Drivers | README documents an API (`yourlib_gpio_init`) and a layout (`include/yourlib/`) that do not exist. Sources include `../include/00-LIB/STD_TYPES.h` while the file is at `core_lib/STD_TYPES.h`. Will not build as published | Rewrite the README against the real API, fix include paths, add one buildable example |
 | 2 | RFID-ShiftMate | PCB published as images only. Default admin and WiFi credentials printed in the README | Publish CAD source and fabrication outputs. Generate credentials on first boot |
-| 3 | FMCW-Radar-MATLAB-Pipeline | README points to a figures/ directory and a signal chain explainer that do not exist | Commit the figures and write the explainer. Strongest DSP repo, currently shows least |
+| 3 | FMCW-Radar-MATLAB-Pipeline | README points to a `figures/` directory and a signal chain explainer that do not exist | Commit the figures and write the explainer. Strongest DSP repo, currently shows least |
 | 4 | Radar-Fusion-Research | Directory READMEs describe files that do not exist. Reads as a working fusion system | Status banner at the top, mark stub directories as planned |
 | 5 | Void-SmartBot | No statement that the board is unfabricated. Renders can be mistaken for photographs | One line: designed and fabrication-ready, not yet manufactured. Add the design rationale |
 | 6 | Antenna-Plotting-Toolkit, Optical-Wireless | Missing licences in places, no results where results are claimed | Add licences and the data behind the claims |
@@ -316,36 +245,38 @@ Breadth-First-Search-Algorithm, Hospital-Database, University-Database, ClearRAM
 
 ---
 
-## 13. Next milestones
+## 13. Milestone order
 
-Ordered to strengthen electronics and hardware first. Items 1 to 4 use hardware and code that already exist.
+Each item below ticks a specific gate. Items 1 to 4 use hardware and code that already exist.
 
 ### Next six months
 
-| # | Milestone | Moves |
+| # | Do this | Ticks |
 |---|---|---|
-| 1 | Fabricate, assemble and bring up the SmartBot board. Publish photographs, power-on sequence, faults found, rework done | PCB Design L2 to L3 |
-| 2 | Write and run a board acceptance test. Rails and ripple under load, current draw, thermal rise, pass/fail per line, with instrument captures | Test & Validation L2 to L3 |
-| 3 | Measure the 4-bit DAC. Transfer curve, INL/DNL, settling time against ideal | Analog & Digital L2 to L3 |
-| 4 | Instrument the ShiftMate firmware. Latency, response under load, power-cut cycling, current per mode, stack headroom, each against a requirement | Embedded L3 to L4 |
+| 1 | Fabricate, assemble and power up the SmartBot board. Publish photographs, power-on sequence, faults found, rework done | PCB Design → **Builder 3/7** |
+| 2 | Run the bench acceptance test and record the results: rails and ripple under load, current draw, thermal rise, pass or fail per line, with instrument captures | Test & Validation → **Integrator 4/7**, then **Validator 5/7** |
+| 3 | Measure the 4-bit DAC: transfer curve, INL/DNL, settling time against ideal | Analog & Digital → **Validator 5/7** once it is in a product |
+| 4 | Instrument the ShiftMate firmware: latency, response under load, power-cut cycling, current per mode, stack headroom, each against a stated requirement | Embedded → **Validator 5/7** |
 
 ### Six to twelve months
 
-| # | Milestone | Moves |
+| # | Do this | Ticks |
 |---|---|---|
-| 5 | Design an antenna in CST, fabricate it, measure S11 on a VNA against simulated, plot with your own toolkit | RF L2 to L3, then L4 |
-| 6 | Characterise the optical link. BER against range and ambient light, link budget, then implement the Hamming (7,4) FEC already on the roadmap | RF L2 to L3 |
-| 7 | Complete one fusion path in Radar-Fusion-Research. Shared grid, phase alignment, fused estimator, verified against c/2B | Radar L2 to L3 |
+| 5 | Design an antenna in CST, fabricate it, measure S11 on a VNA against simulated, plot with your own toolkit | RF → **Integrator 4/7**, then **Validator 5/7** |
+| 6 | Characterise the optical link: BER against range and ambient light, link budget, then the Hamming (7,4) FEC already on the roadmap | RF → **Integrator 4/7** |
+| 7 | Run the FMCW chain on captured data from a low-cost radar module, or complete one fusion path | Radar → **Integrator 4/7** |
+| 8 | Put the SmartBot board into the robot it was designed for | PCB Design → **Integrator 4/7** |
 
 ### Twelve to eighteen months
 
-| # | Milestone | Moves |
+| # | Do this | Ticks |
 |---|---|---|
-| 8 | Publish one electrical study. Single-line diagram, fault level calculation, coordination curves, standards and assumptions stated | Electrical L0 to L2 |
-| 9 | Quantify the vision system from the existing W09 to W13 logs. Precision, recall, FAR/FRR, latency | AI & CV L3 to L4 |
-| 10 | Fix the documentation debt in §12, starting with Embedded-Drivers | Credibility across all domains |
+| 9 | Report precision, recall, FAR/FRR and latency from the existing W09 to W13 logs | AI & CV → **Validator 5/7** |
+| 10 | Publish one electrical study: single-line diagram, fault level calculation, coordination curves, standards and assumptions stated | Electrical → **Designer 2/7** |
+| 11 | Define acceptance criteria for one research framework and verify against them reproducibly | Eng. Software → **Validator 5/7** |
+| 12 | Fix the documentation debt in §12, starting with Embedded-Drivers | Credibility across all domains |
 
-**Not a priority:** starting projects in new domains. There are already 41 repositories. Breadth is not the constraint, measured evidence in the core discipline is.
+**Not a priority:** starting projects in new domains. There are already 41 repositories. Breadth is not the constraint.
 
 ---
 
@@ -353,24 +284,23 @@ Ordered to strengthen electronics and hardware first. Items 1 to 4 use hardware 
 
 Reviewed every six months: June 2027, December 2027, and on.
 
-**Procedure**
 1. Re-audit every public repository: tree, commits, docs, tests, published results.
-2. For each domain, ask what artifact appeared since the last review and whether it satisfies the advancement criterion written above. If not, the level does not move.
-3. A level can go down if a repo is archived, deleted, or found to overstate its contents.
-4. Edit `scripts/build_capability_map.py` and run `python scripts/build_capability_map.py`.
-5. Update this file and add a row to the history below.
-6. Update the priorities in the profile README.
+2. For each domain, walk the milestone table top down. Tick only what an artifact proves.
+3. The level is the highest ticked milestone with no gaps below it.
+4. Mirror the numbers into `scripts/build_capability_map.py` and run it.
+5. Add a row to the history below.
 
 **Rules that do not get relaxed**
-- A new interest is not a new level.
-- Code volume is not a level.
-- Simulation does not become hardware validation by being thorough.
-- A certification does not move a level. It is training.
-- Professional experience with no public artifact stays at L0 here and lives on the CV instead.
+
+- A milestone needs an artifact. Not a course, not a job title, not an interest.
+- Code volume ticks nothing.
+- Simulation does not tick a hardware milestone.
+- Levels do not skip.
+- Professional experience with no public artifact stays at 0 here and lives on the CV instead.
 - If a domain stalls for two cycles, say so rather than restating the level.
 
 ### History
 
 | Date | Change |
 |---|---|
-| 1 Dec 2026 | Initial assessment. 41 repos audited, 5 forks excluded. L3 x4, L2 x5, L0 x1 |
+| 1 Dec 2026 | First assessment on the milestone ladder. 41 repos audited, 5 forks excluded. Integrator x4, Builder x4, Designer x1, Not assessed x1. Levels 5 to 7 empty across all domains |

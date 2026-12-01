@@ -36,27 +36,33 @@ import math
 from pathlib import Path
 
 # --------------------------------------------------------------------------
-# Overview diagram: (label lines, level), clockwise from the top.
-#
-# The level is drawn as that many filled dots out of five:
-#   L0 not assessed          L3 works inside a system
-#   L1 fundamentals          L4 measured and verified
-#   L2 built and working     L5 repeated validated depth
-#
-# Levels are set in docs/capability-evidence.md. Change them there first,
-# then mirror the number here.
+# The ladder. A domain sits at the highest level whose milestone is met, and
+# every milestone below it too. Milestones are defined per domain in
+# docs/capability-evidence.md. Change them there first, then mirror here.
+# --------------------------------------------------------------------------
+
+LADDER = ["Not assessed", "Foundation", "Designer", "Builder",
+          "Integrator", "Validator", "Practitioner", "Specialist"]
+
+TOP = len(LADDER) - 1          # 7
+
+LEGEND = ("0 not assessed  ·  1 foundation  ·  2 designer  ·  3 builder  ·  "
+          "4 integrator  ·  5 validator  ·  6 practitioner  ·  7 specialist")
+
+# --------------------------------------------------------------------------
+# Overview diagram: (label lines, level), clockwise from the top
 # --------------------------------------------------------------------------
 
 HUB_LINES = ["ELECTRONICS", "& HARDWARE"]
 HUB_SUB = "ENGINEERING"
 
 OVERVIEW = [
-    (["Embedded", "Systems"], 3),
-    (["Test &", "Validation"], 2),
-    (["Systems", "Integration"], 3),
-    (["AI &", "Intelligent", "Sensing"], 3),
-    (["DSP & Signal", "Processing"], 2),
-    (["RF &", "Communications"], 2),
+    (["Embedded", "Systems"], 4),
+    (["Test &", "Validation"], 3),
+    (["Systems", "Integration"], 4),
+    (["Intelligent", "Sensing"], 4),
+    (["DSP & Signal", "Processing"], 3),
+    (["RF &", "Communications"], 3),
 ]
 
 # --------------------------------------------------------------------------
@@ -70,6 +76,7 @@ STYLE = """
   .halo    { fill: none; stroke: #dbe6f7; stroke-width: 1.5; }
   .node    { fill: #ffffff; stroke: #cfd7df; stroke-width: 1.5; }
   .dom     { fill: #10151b; font-weight: 600; }
+  .stage   { fill: #1f5fbf; font-weight: 600; }
   .foot    { fill: #7a848f; }
   .dot-on  { fill: #1f5fbf; }
   .dot-off { fill: #dde3e9; }
@@ -84,6 +91,7 @@ STYLE = """
     .halo    { stroke: #23364f; }
     .node    { fill: #11171f; stroke: #313b47; }
     .dom     { fill: #e8edf3; }
+    .stage   { fill: #6ea8fe; }
     .foot    { fill: #7d8894; }
     .dot-on  { fill: #3b82f6; }
     .dot-off { fill: #262f3a; }
@@ -112,11 +120,11 @@ def text(x, y, body, cls, size, *, anchor="start", family=SANS):
 # --------------------------------------------------------------------------
 
 def build_overview() -> str:
-    W, H = 880, 492
+    W, H = 880, 500
     cx, cy = 440, 224
     rx, ry = 330, 162
     hub_r, node_r = 88, 56
-    dot_r, dot_gap = 3.4, 11
+    dot_r, dot_gap = 3.0, 10
 
     p: list[str] = []
     p.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" class="orbit"/>')
@@ -136,20 +144,17 @@ def build_overview() -> str:
 
     for x, y, lines, level in nodes:
         p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{node_r}" class="node"/>')
-        top = y - (len(lines) - 1) * 7.5 - 6
+        top = y - (len(lines) - 1) * 7.5 - 15
         for j, line in enumerate(lines):
             p.append(text(x, top + j * 15, line, "dom", 12.5, anchor="middle"))
-        dy = y + (18 if len(lines) == 2 else 26)
-        x0 = x - (4 * dot_gap) / 2
-        for k in range(5):
+        p.append(text(x, y + 12, f"{LADDER[level]} {level}/{TOP}", "stage", 10, anchor="middle"))
+        x0 = x - ((TOP - 1) * dot_gap) / 2
+        for k in range(TOP):
             cls = "dot-on" if k < level else "dot-off"
-            p.append(f'<circle cx="{x0 + k * dot_gap:.1f}" cy="{dy:.1f}" r="{dot_r}" class="{cls}"/>')
+            p.append(f'<circle cx="{x0 + k * dot_gap:.1f}" cy="{y + 28:.1f}" '
+                     f'r="{dot_r}" class="{cls}"/>')
 
-    ky, kx = H - 26, cx - 92
-    for k in range(5):
-        p.append(f'<circle cx="{kx + k * dot_gap}" cy="{ky - 4}" r="{dot_r}" '
-                 f'class="{"dot-on" if k < 3 else "dot-off"}"/>')
-    p.append(text(kx + 4 * dot_gap + 14, ky, "evidence level L0 to L5", "foot", 11.5))
+    p.append(text(cx, H - 24, LEGEND, "foot", 10.5, anchor="middle"))
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
             f'role="img" aria-label="Electronics and hardware engineering at the centre, connected to '

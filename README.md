@@ -211,27 +211,29 @@
 
 <div align="center">
 
-Each level is tied to a public repository you can open and read.
+Each level is unlocked by a milestone, and each milestone is a public repository you can open and check.
 
 <table>
   <tr>
-    <td valign="middle"><strong>Scale</strong></td>
+    <td valign="middle"><strong>Ladder</strong></td>
     <td valign="middle">
-      <code>L0</code> not assessed &nbsp;
-      <code>L1</code> fundamentals &nbsp;
-      <code>L2</code> built and working &nbsp;
-      <code>L3</code> works inside a system &nbsp;
-      <code>L4</code> measured and verified &nbsp;
-      <code>L5</code> repeated validated depth
+      <code>0</code> not assessed &nbsp;
+      <code>1</code> foundation &nbsp;
+      <code>2</code> designer &nbsp;
+      <code>3</code> builder &nbsp;
+      <code>4</code> integrator &nbsp;
+      <code>5</code> validator &nbsp;
+      <code>6</code> practitioner &nbsp;
+      <code>7</code> specialist
     </td>
   </tr>
   <tr>
     <td valign="middle"><strong>Reading it</strong></td>
-    <td valign="middle">Maturity of published evidence, not skill ratings. Simulation is not counted as hardware validation.</td>
+    <td valign="middle">A domain sits at its highest reached milestone, with none skipped below it. Simulation does not unlock a hardware milestone.</td>
   </tr>
   <tr>
     <td valign="middle"><strong>Detail</strong></td>
-    <td valign="middle"><a href="docs/capability-evidence.md">Evidence report</a></td>
+    <td valign="middle"><a href="docs/capability-evidence.md">Milestones and evidence</a></td>
   </tr>
 </table>
 
