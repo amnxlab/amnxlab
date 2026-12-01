@@ -206,20 +206,47 @@
 ## Engineering Capability Map
 
 <div align="center">
-  <img src="assets/capability/capability-overview.svg" alt="Electronics and hardware engineering at the centre, connected to embedded systems, test and validation, systems integration, AI and intelligent sensing, DSP and signal processing, and RF and communications" width="88%"/>
+  <img src="assets/capability/capability-overview.svg" alt="Electronics and hardware engineering connected to embedded systems, test and validation, systems integration, AI and intelligent sensing, DSP and signal processing, and RF and communications" width="88%"/>
 </div>
 
-Electronics and hardware is my primary direction; the surrounding disciplines are what let me carry a system from schematic to working product. Each level is tied to a public repository you can open and inspect.
+<div align="center">
 
-`L0` not assessed · `L1` fundamentals · `L2` built and working · `L3` integrated into a system · `L4` measured and verified · `L5` repeated validated ownership
+Each level is tied to a public repository you can open and read.
 
-These are **evidence maturity levels, not skill ratings**. Simulation is not counted as hardware validation, and a proposed architecture is not counted as an implemented system. Where evidence is thin, the map says so.
+<table>
+  <tr>
+    <td valign="middle"><strong>Scale</strong></td>
+    <td valign="middle">
+      <code>L0</code> not assessed &nbsp;
+      <code>L1</code> fundamentals &nbsp;
+      <code>L2</code> built and working &nbsp;
+      <code>L3</code> works inside a system &nbsp;
+      <code>L4</code> measured and verified &nbsp;
+      <code>L5</code> repeated validated depth
+    </td>
+  </tr>
+  <tr>
+    <td valign="middle"><strong>Reading it</strong></td>
+    <td valign="middle">Maturity of published evidence, not skill ratings. Simulation is not counted as hardware validation.</td>
+  </tr>
+  <tr>
+    <td valign="middle"><strong>Detail</strong></td>
+    <td valign="middle"><a href="assets/capability/capability-map-detailed.svg">All ten domains</a> &nbsp;|&nbsp; <a href="docs/capability-evidence.md">Evidence report</a></td>
+  </tr>
+</table>
 
-📐 **[Detailed map](assets/capability/capability-map-detailed.svg)** — all ten domains &nbsp;·&nbsp; 📄 **[Evidence report](docs/capability-evidence.md)** — evidence, limitations and advancement criteria
+<strong>Next Milestones</strong>
 
-**Current priorities** — ① fabricate and bring up one of my board designs ② board acceptance testing with instrument captures ③ instrument the ShiftMate firmware for latency, current and stack headroom ④ design, build and VNA-measure an antenna against simulated S₁₁
+<table>
+  <tr><td align="center" width="40">1</td><td width="430">Fabricate and bring up a board from an existing design</td></tr>
+  <tr><td align="center">2</td><td>Board acceptance test with instrument captures</td></tr>
+  <tr><td align="center">3</td><td>Measure the 4-bit DAC transfer curve and linearity</td></tr>
+  <tr><td align="center">4</td><td>Antenna design, fabrication and VNA measurement</td></tr>
+</table>
 
-<sub>Reassessed every six months · Last updated 1 December 2026 · Next review June 2027</sub>
+<sub>Updated 1 December 2026 | Reviewed every six months</sub>
+
+</div>
 
 ---
 
