@@ -128,7 +128,7 @@
 <table>
   <tr>
     <td valign="middle"><strong>Languages</strong></td>
-    <td valign="middle"><img src="https://skillicons.dev/icons?i=c&theme=light" height="40" alt="C" title="C"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=cpp&theme=light" height="40" alt="C++" title="C++"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=python&theme=light" height="40" alt="Python" title="Python"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=bash&theme=light" height="40" alt="Bash" title="Bash"/></td>
+    <td valign="middle"><img src="https://skillicons.dev/icons?i=c&theme=light" height="40" alt="C" title="C"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=cpp&theme=light" height="40" alt="C++" title="C++"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=python&theme=light" height="40" alt="Python" title="Python"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=matlab&theme=light" height="40" alt="MATLAB" title="MATLAB"/>&nbsp;&nbsp;<img src="https://github.com/amnxlab/amnxlab/blob/main/assets/logos/languages/assembly.svg?raw=true" height="40" alt="Assembly" title="Assembly"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=ts&theme=light" height="40" alt="TypeScript" title="TypeScript"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=js&theme=light" height="40" alt="JavaScript" title="JavaScript"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=html&theme=light" height="40" alt="HTML5" title="HTML5"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=css&theme=light" height="40" alt="CSS3" title="CSS3"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=bash&theme=light" height="40" alt="Bash" title="Bash"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=powershell&theme=light" height="40" alt="PowerShell" title="PowerShell"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=mysql&theme=light" height="40" alt="MySQL" title="MySQL"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=postgres&theme=light" height="40" alt="PostgreSQL" title="PostgreSQL"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=r&theme=light" height="40" alt="R" title="R"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=processing&theme=light" height="40" alt="Processing" title="Processing"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=cmake&theme=light" height="40" alt="CMake" title="CMake"/>&nbsp;&nbsp;<img src="https://skillicons.dev/icons?i=docker&theme=light" height="40" alt="Docker" title="Docker"/>&nbsp;&nbsp;<img src="https://img.shields.io/badge/Makefile-427819?style=flat" height="22" alt="Makefile" title="Makefile"/>&nbsp;&nbsp;<img src="https://img.shields.io/badge/Batch-4D4D4D?style=flat&logo=windowsterminal&logoColor=white" height="22" alt="Batch" title="Batch"/></td>
   </tr>
   <tr>
     <td valign="middle"><strong>Embedded &amp; Platforms</strong></td>
@@ -152,6 +152,14 @@
   </tr>
 </table>
 
+</div>
+
+---
+
+## Top Languages
+
+<div align="center">
+  <img src="https://github-readme-stat-livid.vercel.app/api/top-langs/?username=amnxlab&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=c9d1d9&langs_count=8&count_private=true&cache_seconds=1800" alt="Top Languages"/>
 </div>
 
 ---
