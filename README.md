@@ -156,10 +156,19 @@
 
 ---
 
-## Top Languages
+## 📊 My GitHub Stats
 
 <div align="center">
-  <img src="https://github-readme-stat-livid.vercel.app/api/top-langs/?username=amnxlab&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=c9d1d9&langs_count=8&count_private=true&cache_seconds=1800" alt="Top Languages"/>
+  <table>
+    <tr>
+      <td>
+        <img src="https://github-readme-stat-livid.vercel.app/api?username=amnxlab&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=58A6FF&icon_color=58A6FF&text_color=c9d1d9&count_private=true&cache_seconds=1800" alt="GitHub Stats"/>
+      </td>
+      <td>
+        <img src="https://github-readme-stat-livid.vercel.app/api/top-langs/?username=amnxlab&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=c9d1d9&langs_count=8&count_private=true&cache_seconds=1800" alt="Top Languages"/>
+      </td>
+    </tr>
+  </table>
 </div>
 
 ---
