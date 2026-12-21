@@ -25,9 +25,6 @@
 |---|---|---|
 | [**DroneAtlas**](https://github.com/amnxlab/Atlas-Drone) | MATLAB tool that turns thrust-stand, geometry and inertia measurements into a Simulink-ready multirotor model | v1.0, unit tested |
 | [**Lab attendance system**](https://github.com/amnxlab/RFID-ShiftMate-2) | ESP32 RFID reader and [web portal](https://github.com/amnxlab/AI-Portal) for the SUU AI/ML Lab, joined by a written HTTPS interface | Firmware builds; hardware next |
-| [**SmartBot Core**](https://github.com/amnxlab/Void-SmartBot) | 4-layer ATmega2560 robot control board with dual-battery switching, protection and motor drive | Fab files done; not built |
-| [**Optical wireless link**](https://github.com/amnxlab/Optical-Wireless-Communication-System) | Two-node laser data link with Manchester coding, framing and CRC-8 | Working on hardware |
-| [**FMCW radar chain**](https://github.com/amnxlab/FMCW-Radar-MATLAB-Pipeline) | FMCW radar signal processing from chirp generation to range-Doppler maps | Simulation |
 
 ---
 
