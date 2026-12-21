@@ -156,50 +156,6 @@
 
 ---
 
-<details>
-<summary><strong>Capability map</strong> (each level backed by a public repository)</summary>
-<br/>
-
-<div align="center">
-  <img src="assets/capability/capability-overview.svg" alt="Electronics and hardware engineering connected to embedded systems, test and validation, systems integration, AI and intelligent sensing, DSP and signal processing, and RF and communications" width="88%"/>
-</div>
-
-<div align="center">
-
-Each level is unlocked by a milestone, and each milestone is a public repository you can open and check.
-
-<table>
-  <tr>
-    <td valign="middle"><strong>Ladder</strong></td>
-    <td valign="middle">
-      <code>0</code> not assessed &nbsp;
-      <code>1</code> foundation &nbsp;
-      <code>2</code> designer &nbsp;
-      <code>3</code> builder &nbsp;
-      <code>4</code> integrator &nbsp;
-      <code>5</code> validator &nbsp;
-      <code>6</code> practitioner &nbsp;
-      <code>7</code> specialist
-    </td>
-  </tr>
-  <tr>
-    <td valign="middle"><strong>Reading it</strong></td>
-    <td valign="middle">A domain sits at its highest reached milestone, with none skipped below it. Simulation does not unlock a hardware milestone.</td>
-  </tr>
-  <tr>
-    <td valign="middle"><strong>Detail</strong></td>
-    <td valign="middle"><a href="docs/capability-evidence.md">Milestones and evidence</a></td>
-  </tr>
-</table>
-
-<sub>Updated 1 December 2026 | Reviewed every six months</sub>
-
-</div>
-
-</details>
-
----
-
 <div align="center">
   <sub>📡 Broadcasting from the lab bench</sub>
 </div>
