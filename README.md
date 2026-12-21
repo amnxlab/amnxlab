@@ -6,10 +6,6 @@
   Hi, I'm Ahmed
 </h1>
 
-<h3 align="center">
-  Electrical Design Engineer | System-Level Hardware Development &amp; Applied R&amp;D
-</h3>
-
 <!-- Social Links -->
 <p align="center">
   <a href="https://www.linkedin.com/in/amnlab/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
