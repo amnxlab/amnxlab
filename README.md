@@ -1,4 +1,4 @@
-<!-- RF/Signal Processing Themed Header Banner -->
+<!-- Profile Header Banner -->
 <div align="center">
   <img src="https://github.com/amnxlab/amnxlab/blob/main/assets/branding/header-banner.png?raw=true" alt="RF Signal Processing Banner" width="100%"/>
 </div>
@@ -8,16 +8,23 @@
 </h1>
 
 <h3 align="center">
-  Systems Engineer | Embedded Hardware | RF | Signal Processing
+  Electrical Engineer | Power Systems · Electronics Hardware · Embedded Systems · Applied R&amp;D
 </h3>
 
 <!-- Social Links -->
 <p align="center">
   <a href="https://www.linkedin.com/in/amnlab/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="https://www.youtube.com/@AMNLab"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube"/></a>
-  <a href="https://www.amnxlab.site/"><img src="https://img.shields.io/badge/Portfolio-181717?style=flat&logo=googlechrome&logoColor=white" alt="Portfolio"/></a>
 </p>
 <!-- Bio Section -->
+
+<div align="center">
+
+<strong>Design Engineer</strong> at LS ELECTRIC Utah, designing custom LV/MV switchgear, protection &amp; control, and power distribution equipment.<br/>
+<strong>Hardware, embedded &amp; power systems R&amp;D lead</strong> for FIRE-ACT at the Southern Utah University AI/ML Lab, an ongoing AI-enabled UAV project for early wildfire source localization.<br/>
+B.S. Electrical Engineering, Mathematics minor · FAA Part 107 Remote Pilot
+
+</div>
 
 <div align="center">
 
@@ -28,9 +35,13 @@
 
 <div align="center">
 
-<strong>Research Interests</strong>
+<strong>Focus Areas</strong>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Power%20Systems%20%26%20Protection-0D1117?style=flat" alt="Power Systems & Protection"/>
+  <img src="https://img.shields.io/badge/Electronics%20Hardware%20%26%20PCB-0D1117?style=flat" alt="Electronics Hardware & PCB"/>
+  <img src="https://img.shields.io/badge/Embedded%20Systems-0D1117?style=flat" alt="Embedded Systems"/>
+  <img src="https://img.shields.io/badge/UAV%20Systems-0D1117?style=flat" alt="UAV Systems"/>
   <img src="https://img.shields.io/badge/RF%20%26%20Wireless%20Systems-0D1117?style=flat" alt="RF & Wireless Systems"/>
   <img src="https://img.shields.io/badge/Radar%20%26%20Sensing-0D1117?style=flat" alt="Radar & Sensing"/>
   <img src="https://img.shields.io/badge/Signal%20Processing-0D1117?style=flat" alt="Signal Processing"/>
@@ -244,5 +255,5 @@ Each level is unlocked by a milestone, and each milestone is a public repository
 ---
 
 <div align="center">
-  <sub>📡 Broadcasting from the lab bench | <a href="https://www.amnxlab.site">amnxlab.site</a></sub>
+  <sub>📡 Broadcasting from the lab bench | <a href="https://www.linkedin.com/in/amnlab/">linkedin.com/in/amnlab</a></sub>
 </div>
