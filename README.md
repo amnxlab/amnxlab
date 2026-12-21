@@ -96,6 +96,8 @@ The full FMCW processing chain in MATLAB: chirp generation, target scene, dechir
 | [Embedded-Drivers](https://github.com/amnxlab/Embedded-Drivers) | Bare-metal STM32 drivers in a layered interface / config / private / program structure. |
 | [4-Bit-DAC-Driver](https://github.com/amnxlab/4-Bit-DAC-Driver) | GPIO-based 4-bit DAC driver for the STM32F411RE in the same layered structure. |
 | [Antenna-Plotting-Toolkit](https://github.com/amnxlab/Antenna-Plotting-Toolkit) | Turns CST Studio simulation output into publication-quality VSWR, S-parameter and radiation-pattern plots. |
+| [Radar-Fusion-Research](https://github.com/amnxlab/Radar-Fusion-Research) | Early research on multi-band (5.8/24 GHz) FMCW radar fusion for UAV detection: single-band models implemented, fusion planned. |
+| [AODV-FreeSpace-Research](https://github.com/amnxlab/AODV-FreeSpace-Research) | NS-3 implementation of an energy- and distance-aware AODV routing protocol for free-space MANETs. |
 | [NS3-Research](https://github.com/amnxlab/NS3-Research) | NS-3 / AquaSim-NG framework comparing 11 underwater sensor network routing protocols, including energy-aware variants. |
 | [ArmAssemblyBasics](https://github.com/amnxlab/ArmAssemblyBasics) | ARMv7-M assembly notes and practice labs, from fundamentals to tooling. |
 
@@ -199,7 +201,7 @@ The full FMCW processing chain in MATLAB: chirp generation, target scene, dechir
 
 | Stage | Tools |
 |---|---|
-| Modeling &amp; analysis | MATLAB · GNU Octave · LabVIEW · ns-3 · GNU Radio |
+| Modeling &amp; analysis | MATLAB · Simulink · GNU Octave · LabVIEW · ns-3 · GNU Radio |
 | RF &amp; EM simulation | Ansys HFSS · CST Studio Suite · Keysight ADS · Antenna Magus |
 | Hardware design | Altium Designer · KiCad · OrCAD · AutoCAD |
 | Embedded &amp; firmware | C · C++ · STM32 · ESP32 · FreeRTOS · SPI · I2C · UART · Ethernet |
