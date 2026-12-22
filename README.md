@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/branding/profile-banner-v2.png" alt="AMN LAB: Power Systems, Hardware, Embedded Systems" width="100%"/>
+  <img src="assets/branding/profile-banner-v5.png" alt="AMN LAB: Power Systems, Hardware, Embedded Systems" width="100%"/>
 </div>
 
 <h1 align="center">
