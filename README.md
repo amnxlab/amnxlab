@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/amnlab/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="https://www.youtube.com/@AMNLab"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube"/></a>
-  <a href="mailto:amnxlab@gmail.com"><img src="https://img.shields.io/badge/amnxlab%40gmail.com-EA4335?style=flat&logo=gmail&logoColor=white" alt="Email: amnxlab@gmail.com"/></a>
+  <a href="mailto:amnxlab@gmail.com"><img src="https://img.shields.io/badge/Gmail-EA4335?style=flat&logo=gmail&logoColor=white" alt="Email: amnxlab@gmail.com"/></a>
 </p>
 
 <p align="center">
