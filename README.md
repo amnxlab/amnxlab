@@ -22,10 +22,17 @@
 
 ## Selected Work
 
-| Project | What it is | Status |
-|---|---|---|
-| [**DroneAtlas**](https://github.com/amnxlab/Atlas-Drone) | MATLAB tool that turns thrust-stand, geometry and inertia measurements into a Simulink-ready multirotor model | v1.0, unit tested |
-| [**Lab attendance system**](https://github.com/amnxlab/RFID-ShiftMate-2) | ESP32 RFID reader and [web portal](https://github.com/amnxlab/AI-Portal) for the SUU AI/ML Lab, joined by a written HTTPS interface | Firmware builds; hardware next |
+Hardware, embedded and RF projects, with the field each one covers.
+
+| Project | Field | What it is | Status |
+|---|---|---|---|
+| [**DroneAtlas**](https://github.com/amnxlab/Atlas-Drone) | UAV Modeling | MATLAB tool that turns thrust-stand, geometry and inertia measurements into a Simulink-ready multirotor model | v1.0, unit tested |
+| [**Lab attendance system**](https://github.com/amnxlab/RFID-ShiftMate-2) | Embedded Systems | ESP32 RFID terminal for the SUU AI/ML Lab, from an [offline first version](https://github.com/amnxlab/RFID-ShiftMate) to one that talks to the lab's [web portal](https://github.com/amnxlab/AI-Portal) over HTTPS | v2 firmware builds; hardware next |
+| [**FMCW radar chain**](https://github.com/amnxlab/FMCW-Radar-MATLAB-Pipeline) | RF & Radar DSP | FMCW radar signal processing from chirp generation to range-Doppler maps, extended to [5.8 and 24 GHz fusion](https://github.com/amnxlab/Radar-Fusion-Research) for UAV detection | Simulation; fusion in early research |
+| [**Antenna Plotting Toolkit**](https://github.com/amnxlab/Antenna-Plotting-Toolkit) | Antennas & EM Simulation | Turns CST Studio output into VSWR, S-parameter and radiation-pattern plots | Python command-line tool |
+| [**GAODV**](https://github.com/amnxlab/AODV-FreeSpace-Research) | Wireless Networking | Energy- and distance-aware AODV routing for free-space ad-hoc networks, in NS-3 | v0.4, simulation |
+| [**UWSN protocol comparison**](https://github.com/amnxlab/NS3-Research) | Underwater Sensor Networks | NS-3 / AquaSim-NG framework comparing 11 routing protocols, including energy- and SNR-aware variants | v0.7, simulation |
+| [**Security monitor**](https://github.com/amnxlab/OBSBOT-Tiny2-Intelligent-Security-Monitor) | Computer Vision | Desktop app that records when a YOLOv8 model detects a person on an OBSBOT Tiny2 camera | Desktop app |
 
 ---
 
